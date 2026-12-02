@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Panel {
@@ -89,7 +90,7 @@ Panel {
             text: !root.stateModel || root.stateModel.stale ? "Status unavailable" :
               root.stateModel.activeCount > 0 ? root.stateModel.activeCount + " active tunnel(s)" : "VPN is off"
             textFormat: Text.PlainText
-            color: root.stateModel && !root.stateModel.stale && root.stateModel.activeCount > 0 ? Color.accent : root.barForeground
+            color: root.stateModel && !root.stateModel.stale && root.stateModel.activeCount > 0 ? Commons.Color.accent : root.barForeground
             font.family: Style.font.family
             font.pixelSize: Style.font.body
             wrapMode: Text.Wrap
@@ -101,7 +102,7 @@ Panel {
             visible: text !== ""
             text: root.stateModel ? (root.stateModel.errorMessage || root.stateModel.operationError) : ""
             textFormat: Text.PlainText
-            color: Color.urgent
+            color: Commons.Color.urgent
             font.family: Style.font.family
             font.pixelSize: Style.font.bodySmall
             wrapMode: Text.WrapAnywhere
@@ -148,7 +149,7 @@ Panel {
                     text: runner.operationName === name && runner.operationState !== "idle" ? "Waiting for authentication / applying…" :
                       name + " · " + (!known || !root.stateModel || root.stateModel.stale ? "Unknown" : active ? "Interface up" : "Disconnected")
                     textFormat: Text.PlainText
-                    color: active ? Color.accent : root.barForeground
+                    color: active ? Commons.Color.accent : root.barForeground
                     opacity: 0.75
                     font.family: Style.font.family
                     font.pixelSize: Style.font.bodySmall
@@ -162,7 +163,7 @@ Panel {
                   busy: runner.operationState !== "idle"
                   interactive: known && root.stateModel && !root.stateModel.stale && runner.operationState === "idle"
                   foreground: root.barForeground
-                  accent: Color.accent
+                  accent: Commons.Color.accent
                   onToggled: root.toggleRecord(index)
                   Accessible.name: (active ? "Disable " : "Enable ") + name
                 }

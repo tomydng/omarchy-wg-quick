@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -55,7 +56,7 @@ BarWidget {
     fixedWidth: root.hasIcon ? Style.bar.iconSlot : -1
     hasVisualContent: true
     active: !model.stale && model.activeCount > 0
-    activeColor: Color.accent
+    activeColor: Commons.Color.accent
     dimmed: model.stale || model.activeCount === 0
     Image {
       id: icon
@@ -75,7 +76,7 @@ BarWidget {
       width: Style.space(4)
       height: width
       radius: width / 2
-      color: Color.accent
+      color: Commons.Color.accent
       anchors.right: icon.right
       anchors.bottom: icon.bottom
     }
